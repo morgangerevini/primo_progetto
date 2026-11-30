@@ -81,6 +81,13 @@ def articoloDetailView(request, pk):
     context = {"articolo": articolo}
     return render(request, "news/articolo_detail.html", context)
 
+def giornalistaDetailView(request, pk):
+    giornalista = get_object_or_404(Giornalista, pk=pk)
+    articoliGiornalista = Articolo.objects.filter(giornalista=giornalista)
+    context = {"articoli": articoliGiornalista, "giornalista": giornalista}
+
+    return render(request, "news/giornalista_detail.html", context)
+
 
 def listaArticoli(request, pk=None):
     if pk is not None:
