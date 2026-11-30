@@ -5,9 +5,9 @@ Tutti gli articoli
 {%block content%}
 <h4>articoli :</h4>
 {% for articolo in articoli %}
-<p><strong>Titolo: </strong>{{ articolo.Titolo}}</p>
-<p><strong>Contenuto: </strong>{{ articolo.Contenuto}}</p>
-<p><strong>Autore: </strong>{{ articolo.Autore}}</p>
+<p><strong>Titolo: </strong>{{ articolo.titolo }}</p>
+<p><strong>Contenuto: </strong>{{ articolo.contenuto }}</p>
+<p><strong>Autore: </strong>{{ articolo.giornalista }}</p>
 <hr>
 {% endfor %}
 {%endblock content%}
