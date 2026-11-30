@@ -81,9 +81,10 @@ def articoloDetailView(request, pk):
     context = {"articolo": articolo}
     return render(request, "news/articolo_detail.html", context)
 
-def giornalistaDetailView(request, pk):
+def giornalistaDetailView(request, pk=None):
     giornalista = get_object_or_404(Giornalista, pk=pk)
-    articoliGiornalista = Articolo.objects.filter(giornalista=giornalista)
+    articoliGiornalista = Articolo.objects.filter(giornalista=giornalista)  
+
     context = {"articoli": articoliGiornalista, "giornalista": giornalista}
 
     return render(request, "news/giornalista_detail.html", context)
@@ -98,6 +99,13 @@ def listaArticoli(request, pk=None):
         'articoli': articoli,
     }
     return render(request, "news/lista_articoli.html", context)
+
+def listaGiornalisti(request):
+    giornalisti = Giornalista.objects.all()
+    context = {
+        'giornalisti': giornalisti,
+    }
+    return render(request, "news/lista_giornalisti.html", context)
 
 def queryBase(request):
 
@@ -213,3 +221,5 @@ def queryBase(request):
     }
     return render(request, "news/query.html", context)
 
+def index(request):
+    return render(request, "news/index_news.html")

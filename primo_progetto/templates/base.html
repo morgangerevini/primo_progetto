@@ -58,7 +58,7 @@
         News
         </a>
         <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <a class="dropdown-item" href="/ ">Indice</a>                    
+            <a class="dropdown-item" href="{% url 'news:indice' %}">Indice</a>                    
             <a class="dropdown-item" href="{% url 'news:home' %}">Homepage</a>
             <a class="dropdown-item" href="{% url 'news:lista_articoli' %}">Lista articoli</a>
             <a class="dropdown-item" href="{% url 'news:query' %}">Query base</a>
