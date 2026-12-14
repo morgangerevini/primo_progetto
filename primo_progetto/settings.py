@@ -41,7 +41,11 @@ INSTALLED_APPS = [
     'prima_app',
     "seconda_app",
     "prova_pratica_1",
-    "news"
+    "news",
+    "forms_app",
+    "crispy_forms",
+    "crispy_bootstrap4",
+
 ]
 
 MIDDLEWARE = [
@@ -65,6 +69,7 @@ TEMPLATES = [
                  os.path.join(BASE_DIR, 'prova_pratica_1/templates'),
                  os.path.join(BASE_DIR, 'news/templates'),
                  os.path.join(BASE_DIR, 'templates'),
+                 os.path.join(BASE_DIR, 'forms_app/templates'),
                  ],
         'APP_DIRS': True,
         'OPTIONS': {
@@ -122,6 +127,11 @@ USE_I18N = True
 USE_TZ = True
 
 
+
+CRISPY_TEMPLATE_PACK = 'bootstrap4'
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
+
+
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
@@ -136,3 +146,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+
+
